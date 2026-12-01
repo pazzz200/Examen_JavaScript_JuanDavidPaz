@@ -18,6 +18,7 @@ class BarraNavegacion extends HTMLElement {
 
     if (usuario) {
       enlaces = `
+        <li><a href="#/gestion-asignaturas.js">Materias</a></li>
         <li><a href="#/presentar">Presentar examen</a></li>
         <li><a href="#/usuarios">Usuarios</a></li>
         <li><a href="#/examenes">Exámenes</a></li>

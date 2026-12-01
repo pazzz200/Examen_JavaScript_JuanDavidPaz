@@ -8,6 +8,7 @@ import "./componentes/barra-navegacion.js";
 import "./componentes/gestion-usuarios.js";
 import "./componentes/gestion-examenes.js";
 import "./componentes/gestion-preguntas.js";
+import "./componentes/gestion-asignaturas.js"
 import "./componentes/lista-examenes.js";
 import "./componentes/resolver-examen.js";
 import { crearAdminPorDefecto } from "./servicios/almacenamiento.js";
@@ -16,7 +17,7 @@ import { obtenerUsuarioActual } from "./servicios/autenticacion.js";
 const contenedorApp = document.getElementById("app");
 
 // pantallas que solo se ven con sesion iniciada
-const rutasPrivadas = ["#/usuarios", "#/examenes", "#/preguntas"];
+const rutasPrivadas = ["#/usuarios", "#/examenes", "#/preguntas", "#/materias"];
 
 // apenas abre la app nos aseguramos de que exista al menos un usuario pa poder entrar
 crearAdminPorDefecto();
@@ -46,6 +47,7 @@ const rutas = {
   "#/resolver": (codigo) => `<resolver-examen codigo="${codigo}"></resolver-examen>`,
   "#/usuarios": "<gestion-usuarios></gestion-usuarios>",
   "#/examenes": "<gestion-examenes></gestion-examenes>",
+  "#/materias": "<gestion-asiganturas></gestion-asiganturas>",
   "#/preguntas": (codigo) => `<gestion-preguntas codigo="${codigo}"></gestion-preguntas>`,
 };
 
