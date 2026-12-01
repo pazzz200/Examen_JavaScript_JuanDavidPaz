@@ -1,0 +1,675 @@
+/* ========== Colores y medidas de la app ========== */
+:root {
+  --color-primario: #dc2626;
+  --color-primario-oscuro: #b91c1c;
+  --color-secundario: #374151;
+  --color-exito: #16a34a;
+  --color-error: #991b1b;
+  --color-fondo: #f8f5f5;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1f2937;
+  --color-texto-suave: #6b7280;
+  --color-borde: #e5e7eb;
+
+  --radio: 12px;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --transicion: 0.25s ease;
+}
+
+/* ========== Reinicio basico ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ========== Barra de navegacion ==========
+   flex pone el logo y los enlaces en una fila, space-between los manda a los extremos
+   y flex-wrap deja que bajen a otra linea si no caben (celular) */
+.barra {
+  background-color: var(--color-primario);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 32px;
+  box-shadow: var(--sombra);
+}
+
+.barra__logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.barra__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.barra__enlaces a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background-color var(--transicion);
+}
+
+.barra__enlaces a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.barra__enlaces a.activo {
+  background-color: rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+}
+
+.barra__enlaces li {
+  display: flex;
+  align-items: center;
+}
+
+.barra__usuario {
+  padding: 8px 6px;
+  font-weight: 600;
+}
+
+.barra__salir {
+  background-color: white;
+  color: var(--color-primario);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transicion);
+}
+
+.barra__salir:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== Contenedor principal ==========
+   max-width evita que en pantallas grandes todo quede estirado,
+   y margin 0 auto lo centra */
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.titulo-pagina {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: var(--color-texto-suave);
+  margin-bottom: 24px;
+}
+
+/* ========== Tarjetas ========== */
+.tarjeta {
+  background-color: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+  margin-bottom: 24px;
+  animation: aparecer 0.4s ease;
+}
+
+/* animacion suave cuando aparece una tarjeta */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Botones ==========
+   .boton es la base y las clases con -- son variantes que solo cambian el color,
+   ej: class="boton boton--peligro" */
+.boton {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: white;
+  background-color: var(--color-primario);
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.boton:hover {
+  background-color: var(--color-primario-oscuro);
+  transform: translateY(-2px);
+}
+
+.boton--secundario {
+  background-color: var(--color-secundario);
+}
+
+.boton--peligro {
+  background-color: var(--color-error);
+}
+
+.boton--secundario:hover {
+  background-color: var(--color-secundario);
+  filter: brightness(0.9);
+}
+
+.boton--peligro:hover {
+  background-color: var(--color-error);
+  filter: brightness(0.9);
+}
+
+/* ========== Formularios ==========
+   cada .campo es un label con su input, uno debajo del otro (flex-direction: column) */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transicion);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+.mensaje-exito {
+  color: var(--color-exito);
+  font-size: 0.85rem;
+}
+
+/* ========== Login ==========
+   tarjeta angosta y centrada */
+.login {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.login__boton {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* formulario en 2 columnas (en celular baja a 1, ver abajo) */
+.formulario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+/* campo que ocupa las 2 columnas, como la descripcion */
+.campo--completo {
+  grid-column: 1 / -1;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:disabled {
+  background-color: var(--color-fondo);
+  cursor: not-allowed;
+}
+
+.botones-formulario {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.boton--pequeno {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+}
+
+/* cajita de color para el cargo */
+.etiqueta {
+  background-color: #fee2e2;
+  color: var(--color-primario-oscuro);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ========== Preguntas y respuestas ========== */
+.enlace-volver {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.etiqueta-campo {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.fila-respuesta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fila-respuesta input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-exito);
+  cursor: pointer;
+}
+
+.fila-respuesta .texto-respuesta {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.fila-respuesta .texto-respuesta:focus {
+  outline: none;
+  border-color: var(--color-primario);
+}
+
+.boton-quitar {
+  background: none;
+  border: none;
+  color: var(--color-texto-suave);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.boton-quitar:hover {
+  color: var(--color-error);
+}
+
+.pregunta {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.pregunta__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.pregunta__encabezado h3 {
+  font-size: 1rem;
+}
+
+.pregunta__respuestas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-texto-suave);
+}
+
+.respuesta-correcta {
+  color: var(--color-exito);
+  font-weight: 600;
+}
+
+/* ========== Lista publica de examenes ==========
+   auto-fill acomoda solas las tarjetas segun el ancho de la pantalla */
+.grilla-examenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta-examen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 0;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-examen:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-examen .etiqueta {
+  align-self: flex-start;
+}
+
+.tarjeta-examen__descripcion {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+.tarjeta-examen__datos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+/* margin-top auto empuja el boton al fondo de la tarjeta */
+.tarjeta-examen__boton {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* ========== Presentar examen ========== */
+.encabezado-examen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 5px solid var(--color-primario);
+  /* sticky hace que el encabezado (con el reloj) se quede pegado arriba al bajar */
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+}
+
+/* ========== Temporizador ========== */
+.temporizador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-secundario);
+  color: white;
+  padding: 10px 22px;
+  border-radius: var(--radio);
+  transition: background-color var(--transicion);
+}
+
+.temporizador__etiqueta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.temporizador__reloj {
+  font-size: 1.8rem;
+  font-weight: 700;
+  /* numeros del mismo ancho pa que el reloj no "baile" */
+  font-variant-numeric: tabular-nums;
+}
+
+.temporizador--alerta {
+  background-color: var(--color-primario);
+  animation: palpitar 1s infinite;
+}
+
+@keyframes palpitar {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* ========== Resultado ==========
+   el circulo es un cuadrado con border-radius 50%, y flex centra el numero adentro */
+.resultado {
+  max-width: 520px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.resultado__aviso {
+  background-color: #fef3c7;
+  color: #92400e;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.resultado__circulo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  border: 10px solid;
+  animation: aparecer 0.6s ease;
+}
+
+.resultado__circulo--aprobado {
+  color: var(--color-exito);
+  border-color: var(--color-exito);
+}
+
+.resultado__circulo--reprobado {
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.estado {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.estado--aprobado {
+  background-color: var(--color-exito);
+}
+
+.estado--reprobado {
+  background-color: var(--color-primario);
+}
+
+.resultado__datos {
+  list-style: none;
+  width: 100%;
+}
+
+.resultado__datos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-borde);
+  text-align: left;
+}
+
+.resultado__datos span {
+  color: var(--color-texto-suave);
+}
+
+.pregunta-examen h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.opcion:hover {
+  border-color: var(--color-primario);
+}
+
+.opcion input {
+  accent-color: var(--color-primario);
+  width: 18px;
+  height: 18px;
+}
+
+/* :has() pinta la opcion completa cuando su radio esta marcado */
+.opcion:has(input:checked) {
+  border-color: var(--color-primario);
+  background-color: #fef2f2;
+  font-weight: 600;
+}
+
+.boton-terminar {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}
+
+/* ========== Tablas ==========
+   el contenedor deja hacer scroll horizontal en celular */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+  background-color: var(--color-fondo);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.tabla tr:hover td {
+  background-color: #f9fafb;
+}
+
+/* ========== Celular ==========
+   todo lo que esta aca adentro solo se aplica si la pantalla mide 600px o menos.
+   Asi la misma pagina se acomoda en celular (esto es lo "responsive") */
+@media (max-width: 600px) {
+  .barra {
+    padding: 12px 16px;
+    justify-content: center;
+  }
+
+  .barra__enlaces {
+    justify-content: center;
+  }
+
+  #app {
+    padding: 20px 16px;
+  }
+
+  .titulo-pagina {
+    font-size: 1.4rem;
+  }
+
+  .formulario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* en celular el encabezado del examen va mas compacto pa no tapar tanto */
+  .encabezado-examen {
+    padding: 14px;
+    top: 6px;
+  }
+
+  .encabezado-examen .titulo-pagina {
+    font-size: 1.1rem;
+  }
+
+  .encabezado-examen .subtitulo {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+
+  .temporizador {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 8px 14px;
+  }
+
+  .temporizador__reloj {
+    font-size: 1.4rem;
+  }
+
+  .resultado__circulo {
+    width: 120px;
+    height: 120px;
+    font-size: 2rem;
+  }
+}
